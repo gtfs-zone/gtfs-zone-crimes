@@ -25,16 +25,19 @@ export function daysBetween(from: string, to: string): number {
 }
 
 /**
- * The feed's name linking to its rap sheet, a small link to its catalog page
- * beside it, and its place under it.
+ * The feed's name linking to its rap sheet, a small link to its sites.gtfs.zone
+ * page beside it when it has one, and its place under it.
  */
 export function feedCell(doc: CrimesDoc, feedId: string): string {
   const feed = doc.feeds[feedId];
   const name = escapeHtml(feed?.name ?? feedId);
   const sub = [feed?.subtitle, feed?.place].filter(Boolean).join(' - ');
+  const site = feedUrl(feed);
   return (
     `<a href="/feed/${feedId}" class="link link-hover font-medium wrap-anywhere">${name}</a>` +
-    ` <a href="${escapeHtml(feedUrl(feedId, feed))}" target="_blank" rel="noopener noreferrer" class="link link-hover text-xs opacity-60 whitespace-nowrap">${t(feed?.slug ? 'feed.siteShort' : 'feed.listShort')}</a>` +
+    (site
+      ? ` <a href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer" class="link link-hover text-xs opacity-60 whitespace-nowrap">${t('feed.siteShort')}</a>`
+      : '') +
     (sub
       ? `<div class="text-xs opacity-60 wrap-anywhere">${escapeHtml(sub)}</div>`
       : '')
@@ -81,11 +84,11 @@ function linkRefs(line: string, refs: Ref[], editor: string | null): string {
   return html + escapeHtml(line.slice(at));
 }
 
-/** The feed's page on timetable-sites, or on list.gtfs.zone without a slug. */
-export function feedUrl(feedId: string, feed?: FeedSummary): string {
+/** The feed's page on timetable-sites, or null without a slug. */
+export function feedUrl(feed?: FeedSummary): string | null {
   return feed?.slug
     ? `${CONFIG.SITES_BASE}${encodeURIComponent(feed.slug)}/`
-    : `${CONFIG.LIST_FEED_BASE}${encodeURIComponent(feedId)}`;
+    : null;
 }
 
 /** The editor needs a schedule and nothing else. Mirrors feed-list's app-links.ts. */
@@ -124,14 +127,10 @@ export function viewerUrl(feed: FeedSummary): string | null {
   return `${CONFIG.VIEWER_BASE}/#${params.toString()}`;
 }
 
-/** Buttons to the feed's catalog page, the editor and, with realtime, the visualizer. */
-export function feedLinks(feedId: string, feed: FeedSummary): string {
+/** Buttons to the feed's sites.gtfs.zone page, the editor and, with realtime, the visualizer. */
+export function feedLinks(feed: FeedSummary): string {
   const links = [
-    [
-      feedUrl(feedId, feed),
-      t(feed.slug ? 'feed.site' : 'feed.list'),
-      'btn-primary',
-    ],
+    [feedUrl(feed), t('feed.site'), 'btn-primary'],
     [editorUrl(feed), t('feed.edit'), ''],
     [viewerUrl(feed), t('feed.viz'), ''],
   ] as const;

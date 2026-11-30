@@ -2,7 +2,7 @@
 
 [crimes.gtfs.zone](https://crimes.gtfs.zone): crimes against the GTFS
 specification, and the public feeds convicted of them. Every feed in the
-[gtfs.zone catalog](https://list.gtfs.zone) is put on trial daily; a feed that
+[gtfs.zone catalog](https://sites.gtfs.zone) is put on trial daily; a feed that
 fixes its problem is pardoned on the next run.
 
 The crimes are opinions. Each one has a write-up in `content/crimes/` and a
@@ -38,7 +38,7 @@ run), in the instance's one heavy slot, so after or before the timetable-sites
 shards:
 
 1. Read `data.gtfs.zone/feeds.json`, timetable-sites' `sites.gtfs.zone/slugs.json`
-   (each feed links to its page there, or to list.gtfs.zone without a slug)
+   (each feed with a slug links to its page there)
    and the previous `crimes.json` and `state/records.json` from the crimes bucket.
 2. Take each scheduled URL's response (status, ETag / Last-Modified, sha256,
    kind) from feed-catalog's download that day in `gtfs/index.json` of the

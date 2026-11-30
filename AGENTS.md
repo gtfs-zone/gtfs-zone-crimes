@@ -42,8 +42,7 @@ scripts/check.sh               # what CI and the pre-commit hook run
   not fetch get conditional GETs, one request at a time per host with
   a delay, an honest User-Agent. Keep it that way.
 - **Links go out, never in.** The site links to a feed's sites.gtfs.zone page
-  (list.gtfs.zone without a slug); no other
-  gtfs.zone site is changed to link here.
+  when it has a slug; no other gtfs.zone site is changed to link here.
 - **Pages are prerendered for crawlers.** The `prerender` plugin in
   `vite.config.ts` writes `crime/<slug>/index.html`, `most-wanted/` and
   `pardoned/` with their own head (from `web/src/seo.ts`) and a static body,
