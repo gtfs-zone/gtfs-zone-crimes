@@ -17,9 +17,8 @@ export const CONFIG = Object.freeze({
   MOST_WANTED: 100,
 
   // Sibling apps a feed links to. A feed with a timetable-sites slug links to
-  // its page there, any other to list.gtfs.zone.
+  // its page there.
   SITES_BASE: 'https://sites.gtfs.zone/',
-  LIST_FEED_BASE: 'https://list.gtfs.zone/feed/',
   EDITOR_BASE: 'https://edit.gtfs.zone',
   VIEWER_BASE: 'https://viz.rt.gtfs.zone',
   SOURCE_URL: 'https://github.com/gtfs-zone/gtfs-zone-crimes',
