@@ -241,6 +241,13 @@ def test_shouting_ignores_scripts_without_case(judge_files):
     assert not guilty(judge_files({"stops.txt": "\n".join(rows)})["shouting"])
 
 
+def test_shouting_ignores_latin_letters_in_caseless_names(judge_files):
+    rows = ["stop_id,stop_name,stop_lat,stop_lon"]
+    rows += [f"S{i},ת. רכבת תל אביב/רציפים A {i},32.08,34.78" for i in range(10)]
+    rows += [f"T{i},תחנה מרכזית BRT CENTRAL {i},32.08,34.78" for i in range(10)]
+    assert not guilty(judge_files({"stops.txt": "\n".join(rows)})["shouting"])
+
+
 def grand_central(route_type: int, spacing: float) -> dict[str, str]:
     stops = ["stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station"]
     times = ["trip_id,arrival_time,departure_time,stop_id,stop_sequence"]

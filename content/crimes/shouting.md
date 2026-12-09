@@ -11,8 +11,9 @@ from a scheduling system that was designed for a line printer.
 ## The law
 
 More than half of a feed's stop names, or of its route long names, are written
-in capitals. Names under 5 characters are let off as acronyms, and scripts
-without upper and lower case never count.
+in capitals. Names with under 5 letters in upper or lower case are let off as
+acronyms, and names written mostly in a script without case never count, even
+with a platform letter or two in Latin.
 
 ## How to get pardoned
 

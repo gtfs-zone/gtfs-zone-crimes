@@ -1,5 +1,6 @@
-"""SHOUTING: stop or route names in capitals. Scripts without case (Japanese,
-Chinese, Arabic...) never count, and short acronyms are let off."""
+"""SHOUTING: stop or route names in capitals. Only names written mostly in a
+script with case count, so Hebrew or Japanese names with a Latin platform
+letter are not shouting, and short acronyms are let off."""
 
 import polars as pl
 
@@ -20,13 +21,16 @@ def shouting(table: pl.DataFrame) -> tuple[float, int, list[tuple[str, str]]]:
         .drop_nulls("name")
         .unique("name", keep="first", maintain_order=True)
     )
-    frame = frame.filter(
-        (pl.col("name").str.len_chars() >= MIN_LENGTH)
-        & (pl.col("name").str.to_lowercase() != pl.col("name").str.to_uppercase())
+    upper = pl.col("name").str.count_matches(r"\p{Lu}")
+    lower = pl.col("name").str.count_matches(r"\p{Ll}")
+    letters = pl.col("name").str.count_matches(r"\p{L}")
+    frame = frame.with_columns(upper=upper, lower=lower, letters=letters).filter(
+        (pl.col("upper") + pl.col("lower") >= MIN_LENGTH)
+        & ((pl.col("upper") + pl.col("lower")) * 2 > pl.col("letters"))
     )
     if frame.is_empty():
         return 0.0, 0, []
-    loud = frame.filter(pl.col("name") == pl.col("name").str.to_uppercase())
+    loud = frame.filter(pl.col("lower") == 0)
     examples = loud.head(5).select("id", "name").rows()
     return loud.height / frame.height, frame.height, examples
 
