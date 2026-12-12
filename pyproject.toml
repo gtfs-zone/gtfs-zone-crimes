@@ -12,17 +12,17 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-gtfs-zone-feed-fetch = { git = "https://github.com/gtfs-zone/gtfs-zone-feed-fetch.git", tag = "v0.7.0" }
-gtfs-zone-vocab = { git = "https://github.com/gtfs-zone/gtfs-zone-vocab.git", tag = "v0.1.0" }
+gtfs-zone-feed-fetch = { git = "https://github.com/gtfs-zone/gtfs-zone-feed-fetch.git", tag = "v0.9.0" }
+gtfs-zone-vocab = { git = "https://github.com/gtfs-zone/gtfs-zone-vocab.git", tag = "v0.2.0" }
 
 [project.optional-dependencies]
 # dagster pinned to feed-catalog's: this is a code location in its instance.
 pipeline = [
     "obstore>=0.12",
-    "dagster==1.13.24",
-    "dagster-postgres==0.29.24",
+    "dagster==1.13.33",
+    "dagster-postgres==0.29.33",
     # 2.1 drives postgresql:// with psycopg 3; the instance uses psycopg2.
-    "sqlalchemy>=2.0,<2.1",
+    "sqlalchemy>=2.1,<2.2",
 ]
 
 [project.scripts]
@@ -35,7 +35,7 @@ Source = "https://github.com/gtfs-zone/gtfs-zone-crimes"
 [dependency-groups]
 dev = [
     "commitizen",
-    "dagster-webserver==1.13.24",
+    "dagster-webserver==1.13.33",
     "deptry>=0.25.1",
     "pytest>=8.0",
     "respx>=0.22",
