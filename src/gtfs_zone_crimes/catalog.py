@@ -105,7 +105,7 @@ def parse_feeds(
 
 def fetch_slugs(client: httpx.Client) -> dict[str, str]:
     """timetable-sites' slugs.json; empty when it cannot be read, so feeds
-    get no sites link."""
+    link to list.gtfs.zone instead."""
     try:
         doc = client.get(SLUGS_URL).raise_for_status().json()
     except (httpx.HTTPError, ValueError) as error:
