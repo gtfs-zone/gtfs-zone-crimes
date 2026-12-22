@@ -7,5 +7,9 @@ uv run --all-extras ruff format --check .
 uv run --all-extras vulture
 uv run --all-extras deptry src
 uv run --all-extras pytest -q
+# The reusable python-check workflow installs pnpm but no node modules.
+if [ -n "${CI:-}" ]; then
+  pnpm install --frozen-lockfile
+fi
 pnpm check
 pnpm exec prettier --check web/src/ vite.config.ts

@@ -53,8 +53,11 @@ scripts/check.sh               # what CI and the pre-commit hook run
 
 ## Conventions
 
-- **Commits**: Conventional Commits, enforced by the `commit-msg` hook. Never add
-  Co-Authored-By trailers. Setup and release are in [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Commits**: Conventional Commits, enforced by the `commit-msg` hook, and
+  signed off (`git commit -s`). Never add Co-Authored-By trailers. Setup is in
+  [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Releases**: release-please keeps a release PR open on `main`; merging it
+  tags the release, which starts `build.yml`. Never bump the version by hand.
 - **Logging**: module loggers are named `log`, never `logger`.
 - **Copy**: no m-dashes in write-ups, comments or docs. GTFS field names stay literal.
 - **Verification**: no Playwright or other browser automation. Stop at

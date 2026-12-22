@@ -16,7 +16,7 @@ on:
 
 jobs:
   check:
-    uses: ./.github/workflows/check.yml
+    uses: $/.github/workflows/check.yml
     permissions:
       contents: read
 
@@ -44,7 +44,8 @@ jobs:
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
-          cache: pnpm
+          # A cache written by another run could end up in the released site image.
+          package-manager-cache: false
 
       - name: Install node modules
         run: pnpm install --frozen-lockfile
