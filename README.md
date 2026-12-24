@@ -51,10 +51,20 @@ shards:
    crimes, polars over the extracted tables for content crimes. Verdicts are
    cached per URL with the zip's sha256.
 4. Judge the catalog crimes for every feed, carry conviction dates forward,
-   turn acquittals into pardons, and publish `crimes.json`.
+   turn acquittals into pardons, and publish `crimes.json`,
+   then `dataset.json`.
 
 The site (`web/`) is a Vite app on gtfs-zone-web-common that renders
 `crimes.json`, which its nginx proxies from the bucket at `/data/crimes.json`.
+
+## Public files
+
+Both are open to cross-origin reads and refresh after each run.
+
+| URL | What it is |
+|---|---|
+| <https://crimes.gtfs.zone/data/crimes.json> | Every crime with its counts, every conviction with its evidence, and recent pardons |
+| <https://crimes.gtfs.zone/data/dataset.json> | Describes the above for <https://gtfs.zone/data/>: `id`, `modified` (`generated_at` of `crimes.json`), the file with its size and sha256, `feed_url` (a feed's rap sheet page by feed id), the catalogs credited and the source repo. Written last, so a failed run leaves the previous one |
 
 ## Commands
 

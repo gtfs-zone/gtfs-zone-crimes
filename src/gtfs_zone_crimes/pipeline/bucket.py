@@ -104,14 +104,17 @@ class Bucket:
         body = self.get(key)
         return None if body is None else json.loads(body)
 
-    def put_json(self, key: str, doc: dict[str, Any], public: bool = True) -> None:
+    def put_json(self, key: str, doc: dict[str, Any], public: bool = True) -> bytes:
+        """Store `doc` and return the bytes stored."""
+        body = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
         obstore.put(
             self._store,
             key,
-            json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode(),
+            body,
             use_multipart=False,
             attributes={
                 "Content-Type": "application/json",
                 "Cache-Control": CACHE_CONTROL if public else "no-store",
             },
         )
+        return body

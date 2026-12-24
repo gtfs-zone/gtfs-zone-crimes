@@ -48,8 +48,9 @@ scripts/check.sh               # what CI and the pre-commit hook run
   `pardoned/` with their own head (from `web/src/seo.ts`) and a static body,
   plus `sitemap.xml`; the app replaces `<main>` on load. nginx 404s unknown
   paths and serves `/feed/<id>` with `X-Robots-Tag: noindex`.
-- The site's nginx serves `/data/crimes.json` only, never the bucket's
-  `state/` prefix.
+- The site's nginx serves `/data/crimes.json` and `/data/dataset.json` only, to
+  any origin, never the bucket's `state/` prefix. `dataset.json` (`dataset.py`)
+  is written last.
 
 ## Conventions
 
