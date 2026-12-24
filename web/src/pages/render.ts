@@ -25,7 +25,7 @@ export function daysBetween(from: string, to: string): number {
 }
 
 /**
- * The feed's name linking to its rap sheet, a small link to its sites.gtfs.zone
+ * The feed's name linking to its rap sheet, a small link to its globe.gtfs.zone
  * page beside it when it has one, and its place under it.
  */
 export function feedCell(doc: CrimesDoc, feedId: string): string {
@@ -87,7 +87,7 @@ function linkRefs(line: string, refs: Ref[], editor: string | null): string {
 /** The feed's page on timetable-sites, or null without a slug. */
 export function feedUrl(feed?: FeedSummary): string | null {
   return feed?.slug
-    ? `${CONFIG.SITES_BASE}${encodeURIComponent(feed.slug)}/`
+    ? `${CONFIG.GLOBE_BASE}${encodeURIComponent(feed.slug)}/`
     : null;
 }
 
@@ -127,7 +127,7 @@ export function viewerUrl(feed: FeedSummary): string | null {
   return `${CONFIG.VIEWER_BASE}/#${params.toString()}`;
 }
 
-/** Buttons to the feed's sites.gtfs.zone page, the editor and, with realtime, the visualizer. */
+/** Buttons to the feed's globe.gtfs.zone page, the editor and, with realtime, the visualizer. */
 export function feedLinks(feed: FeedSummary): string {
   const links = [
     [feedUrl(feed), t('feed.site'), 'btn-primary'],

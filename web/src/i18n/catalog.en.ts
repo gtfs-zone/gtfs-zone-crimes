@@ -42,10 +42,10 @@ export const en = {
   'pardoned.after': 'after {days} days',
 
   'feed.title': 'Rap sheet',
-  'feed.site': 'View on sites.gtfs.zone',
+  'feed.site': 'View on globe.gtfs.zone',
   'feed.edit': 'Open in the editor',
   'feed.viz': 'Watch it live',
-  'feed.siteShort': 'sites.gtfs.zone',
+  'feed.siteShort': 'globe.gtfs.zone',
   'feed.clean': 'No active convictions.',
   'feed.pardons': 'Pardons',
   'feed.unknown': 'This feed has no record.',
