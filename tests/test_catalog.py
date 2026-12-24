@@ -10,7 +10,7 @@ def entry(feed_id):
     return {"feedId": feed_id, "name": feed_id, "urls": {"scheduled": [URL]}}
 
 
-def test_feed_summary_carries_its_sites_slug():
+def test_feed_summary_carries_its_globe_slug():
     doc = {"feeds": [entry("f-1"), entry("f-2")]}
     with_slug, without = parse_feeds(doc, {"f-1": "clean-transit"})
     assert with_slug.summary()["slug"] == "clean-transit"

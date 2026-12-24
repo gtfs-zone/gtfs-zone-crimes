@@ -12,7 +12,7 @@ log = logging.getLogger(__name__)
 
 FEEDS_URL = "https://data.gtfs.zone/feeds.json"
 # timetable-sites' feed id to slug map; every catalog feed has a page at /<slug>/.
-SLUGS_URL = "https://sites.gtfs.zone/slugs.json"
+SLUGS_URL = "https://globe.gtfs.zone/slugs.json"
 REALTIME_ROLES = ("vehicles", "trip_updates", "alerts", "realtime")
 
 
@@ -36,7 +36,7 @@ class CatalogFeed:
     trips: int | None = None
     # First URL of each realtime role open without a key, for the viewer link.
     realtime_urls: dict[str, str] = field(default_factory=dict)
-    # The feed's timetable-sites slug, when sites has assigned one.
+    # The feed's timetable-sites slug, when it has one.
     slug: str | None = None
 
     @property
@@ -105,7 +105,7 @@ def parse_feeds(
 
 def fetch_slugs(client: httpx.Client) -> dict[str, str]:
     """timetable-sites' slugs.json; empty when it cannot be read, so feeds
-    get no sites link."""
+    get no globe.gtfs.zone link."""
     try:
         doc = client.get(SLUGS_URL).raise_for_status().json()
     except (httpx.HTTPError, ValueError) as error:
