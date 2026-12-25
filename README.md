@@ -66,6 +66,10 @@ Both are open to cross-origin reads and refresh after each run.
 | <https://crimes.gtfs.zone/data/crimes.json> | Every crime with its counts, every conviction with its evidence, and recent pardons |
 | <https://crimes.gtfs.zone/data/dataset.json> | Describes the above for <https://gtfs.zone/data/>: `id`, `modified` (`generated_at` of `crimes.json`), the file with its size and sha256, `feed_url` (a feed's rap sheet page by feed id), the catalogs credited and the source repo. Written last, so a failed run leaves the previous one |
 
+The format of `dataset.json` is shared by every gtfs.zone dataset and documented
+at <https://gtfs.zone/data/format/>; its `$schema` names the JSON Schema,
+<https://gtfs.zone/data/dataset.schema.json>.
+
 ## Commands
 
 ```bash

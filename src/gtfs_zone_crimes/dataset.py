@@ -1,6 +1,6 @@
 """dataset.json: what the crimes bucket publishes, for the index at
-gtfs.zone/data/. Paths are relative to where the site serves it, beside
-crimes.json under /data/."""
+gtfs.zone/data/, in the format of https://gtfs.zone/data/format/. Paths are
+relative to where the site serves it, beside crimes.json under /data/."""
 
 from __future__ import annotations
 
@@ -8,7 +8,8 @@ import hashlib
 from datetime import UTC, datetime
 from typing import Any
 
-# The contract's version, shared with the other gtfs.zone buckets.
+# The format, shared with the other gtfs.zone buckets.
+SCHEMA = "https://gtfs.zone/data/dataset.schema.json"
 VERSION = 1
 SITE = "https://crimes.gtfs.zone"
 SOURCE = "https://github.com/gtfs-zone/gtfs-zone-crimes"
@@ -43,4 +44,4 @@ def build_dataset(path: str, body: bytes, doc: dict[str, Any]) -> dict[str, Any]
     }
     if credit := catalogs(doc.get("attribution")):
         dataset["attribution"] = credit
-    return {"version": VERSION, "datasets": [dataset]}
+    return {"$schema": SCHEMA, "version": VERSION, "datasets": [dataset]}

@@ -53,6 +53,7 @@ class Recorder(Bucket):
 
 def test_shape():
     assert build_dataset("crimes.json", b"{}", DOC) == {
+        "$schema": "https://gtfs.zone/data/dataset.schema.json",
         "version": 1,
         "datasets": [
             {
@@ -120,7 +121,9 @@ def test_is_the_last_file_written_and_describes_the_stored_bytes(run):
         "dataset.json",
         "heartbeat",
     ]
-    (dataset,) = bucket.get_json("dataset.json")["datasets"]
+    doc = bucket.get_json("dataset.json")
+    assert next(iter(doc)) == "$schema"
+    (dataset,) = doc["datasets"]
     stored = bucket.get("crimes.json")
     assert dataset["files"][0]["bytes"] == len(stored)
     assert dataset["files"][0]["sha256"] == hashlib.sha256(stored).hexdigest()
