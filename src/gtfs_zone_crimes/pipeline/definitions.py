@@ -18,7 +18,7 @@ from dagster import (
 )
 
 from gtfs_zone_crimes.catalog import FEEDS_URL, fetch_slugs
-from gtfs_zone_crimes.dataset import build_dataset
+from gtfs_zone_crimes.datapackage import build_datapackage
 from gtfs_zone_crimes.fetch import USER_AGENT
 from gtfs_zone_crimes.pipeline.bucket import Bucket, BucketSettings
 from gtfs_zone_crimes.pipeline.heartbeat import push_heartbeat
@@ -27,7 +27,7 @@ from gtfs_zone_crimes.settings import Settings
 
 VERSION = version("gtfs-zone-crimes")
 CRIMES_KEY = "crimes.json"
-DATASET_KEY = "dataset.json"
+DATAPACKAGE_KEY = "datapackage.json"
 # Per-URL validators, hashes and cached verdicts; not linked from the site.
 RECORDS_KEY = "state/records.json"
 # feed-catalog's asset, in another code location of the same instance: it
@@ -41,7 +41,7 @@ PUBLISHED_ARTIFACTS = AssetKey("published_artifacts")
 )
 def crimes(context: AssetExecutionContext) -> MaterializeResult:
     """Judge every feed in feeds.json and publish crimes.json, then the
-    dataset.json describing it."""
+    datapackage.json describing it."""
     bucket = Bucket(BucketSettings.from_env())
     zips_settings = BucketSettings.zips_from_env()
     with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=120) as client:
@@ -58,7 +58,7 @@ def crimes(context: AssetExecutionContext) -> MaterializeResult:
     )
     bucket.put_json(RECORDS_KEY, records, public=False)
     body = bucket.put_json(CRIMES_KEY, doc)
-    bucket.put_json(DATASET_KEY, build_dataset(CRIMES_KEY, body, doc))
+    bucket.put_json(DATAPACKAGE_KEY, build_datapackage(CRIMES_KEY, body, doc))
     context.log.info("downloads: %s", counts)
     push_heartbeat()
     return MaterializeResult(
