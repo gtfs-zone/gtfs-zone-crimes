@@ -1,3 +1,9 @@
+## v0.15.0 (2026-12-26)
+
+### Feat
+
+- describe the published data with a Data Package descriptor
+
 ## v0.14.0 (2026-12-26)
 
 ### Feat
