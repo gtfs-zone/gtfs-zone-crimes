@@ -15,7 +15,8 @@ SETTINGS = BucketSettings(
 def test_json_roundtrip():
     bucket = Bucket(SETTINGS, store=MemoryStore())
     assert bucket.get_json("crimes.json") is None
-    bucket.put_json("crimes.json", {"convictions": ["Lbo"]})
+    body = bucket.put_json("crimes.json", {"convictions": ["Lbo"]})
+    assert bucket.get("crimes.json") == body
     assert bucket.get_json("crimes.json") == {"convictions": ["Lbo"]}
 
 
