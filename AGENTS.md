@@ -31,7 +31,7 @@ scripts/check.sh               # what CI and the pre-commit hook run
   stands as it was; only an acquittal pardons. Never return an acquittal for
   missing input.
 - **`crimes.json` is a contract** with `web/src/data/crimes.ts`; change
-  `artifacts.py` first.
+  `artifacts.py` first, and the field tables in README.md.
 - **Memory is watched, not limited.** polars reserves far more address space
   than it uses and aborts under `RLIMIT_AS`, so `pool.isolated` polls the
   worker's RSS and kills it past `CRIMES_WORKER_MEMORY`.
@@ -48,9 +48,9 @@ scripts/check.sh               # what CI and the pre-commit hook run
   `pardoned/` with their own head (from `web/src/seo.ts`) and a static body,
   plus `sitemap.xml`; the app replaces `<main>` on load. nginx 404s unknown
   paths and serves `/feed/<id>` with `X-Robots-Tag: noindex`.
-- The site's nginx serves `/data/crimes.json` and `/data/dataset.json` only, to
-  any origin, never the bucket's `state/` prefix. `dataset.json` (`dataset.py`)
-  is written last.
+- The site's nginx serves `/data/crimes.json` and `/data/datapackage.json`
+  only, to any origin, never the bucket's `state/` prefix. `datapackage.json`
+  (`datapackage.py`) is a Data Package v2 descriptor, written last.
 
 ## Conventions
 

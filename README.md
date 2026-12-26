@@ -52,7 +52,7 @@ shards:
    cached per URL with the zip's sha256.
 4. Judge the catalog crimes for every feed, carry conviction dates forward,
    turn acquittals into pardons, and publish `crimes.json`,
-   then `dataset.json`.
+   then `datapackage.json`.
 
 The site (`web/`) is a Vite app on gtfs-zone-web-common that renders
 `crimes.json`, which its nginx proxies from the bucket at `/data/crimes.json`.
@@ -64,11 +64,63 @@ Both are open to cross-origin reads and refresh after each run.
 | URL | What it is |
 |---|---|
 | <https://crimes.gtfs.zone/data/crimes.json> | Every crime with its counts, every conviction with its evidence, and recent pardons |
-| <https://crimes.gtfs.zone/data/dataset.json> | Describes the above for <https://gtfs.zone/data/>: `id`, `modified` (`generated_at` of `crimes.json`), the file with its size and sha256, `feed_url` (a feed's rap sheet page by feed id), the catalogs credited and the source repo. Written last, so a failed run leaves the previous one |
+| <https://crimes.gtfs.zone/data/datapackage.json> | [Data Package](https://datapackage.org/standard/data-package/) v2 descriptor of the above, listed at <https://gtfs.zone/data/>: `created` (`generated_at` of `crimes.json`), the file with its size and sha256, and the catalogs credited. Written last, so a failed run leaves the previous one |
 
-The format of `dataset.json` is shared by every gtfs.zone dataset and documented
-at <https://gtfs.zone/data/format/>; its `$schema` names the JSON Schema,
-<https://gtfs.zone/data/dataset.schema.json>.
+What the standard does not cover is under `gtfs_zone`: `feed_url` (a feed's rap
+sheet page by feed id), `documentation` (the section below) and `generators`
+(this package and the libraries that decide verdicts, with the versions that ran).
+
+### crimes.json
+
+| Key | Meaning |
+|---|---|
+| `generated_at` | When the run built the file, ISO 8601 in UTC |
+| `feedCount` | Feeds on trial: catalog feeds with a scheduled URL, without those whose service has ended |
+| `crimes` | One record per crime, in the site's order |
+| `convictions` | One record per crime and guilty feed, by crime, then the most prominent first |
+| `pardons` | One record per feed that stopped committing a crime in the last 90 days, newest first |
+| `feeds` | The feeds named in `convictions` or `pardons`, by feed id |
+| `attribution` | Credits copied from <https://data.gtfs.zone/feeds.json>: `catalogs` (`name`, `url`, `license`, `licenseUrl`) and `feeds`, a sentence on the feeds' own terms. Absent when feeds.json has none |
+
+`crimes[]`:
+
+| Field | Meaning |
+|---|---|
+| `slug` | The crime's id; its page is `https://crimes.gtfs.zone/crime/<slug>` |
+| `scope` | What it is judged on: `catalog` (catalog entry, HTTP response and calendar facts), `archive` (the zip's file list) or `content` (the tables) |
+| `convicted` | Convictions in this file |
+| `judged` | Feeds that could be judged in this run. A feed that could not be keeps its earlier conviction, so it can be in `convicted` and not here |
+| `revision` | Version of the rule, raised when a change to it could acquit unchanged feeds |
+
+`convictions[]`:
+
+| Field | Meaning |
+|---|---|
+| `crime`, `feedId` | The crime's `slug` and the feed's id in the gtfs.zone catalog |
+| `since` | Date of the first run that convicted the feed, without a pardon since |
+| `summary` | The evidence in one line |
+| `metric` | Size of the offence, in a unit of the crime's own; larger is worse. Optional |
+| `details` | Lines of evidence, such as the trips or stops at fault. Optional |
+| `refs` | For each line of `details`, the objects it names: `type` (`stop` or `route`), `id`, `text` (the words naming it) and `at` (their UTF-16 offset in the line). Optional |
+
+`pardons[]`:
+
+| Field | Meaning |
+|---|---|
+| `crime`, `feedId`, `since`, `summary` | As in the conviction that was lifted |
+| `pardoned` | Date of the run that acquitted the feed |
+| `revision` | The crime's `revision` at that run |
+
+`feeds{}`, where every field but `name` is optional:
+
+| Field | Meaning |
+|---|---|
+| `name`, `subtitle` | The feed's name in the catalog, and what tells it from its namesakes |
+| `place` | Municipality, subdivision and country, as far as known |
+| `url` | The scheduled URL that was judged |
+| `realtime` | The first URL open without a key of each realtime role: `vehicles`, `trip_updates`, `alerts` or `realtime` (type not declared) |
+| `trips` | Rows in trips.txt |
+| `slug` | The feed's page is `https://globe.gtfs.zone/<slug>/` |
 
 ## Commands
 

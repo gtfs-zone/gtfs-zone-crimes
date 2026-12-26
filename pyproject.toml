@@ -37,6 +37,7 @@ dev = [
     "commitizen",
     "dagster-webserver==1.13.24",
     "deptry>=0.25.1",
+    "jsonschema>=4.26.0",
     "pytest>=8.0",
     "respx>=0.22",
     "ruff",
