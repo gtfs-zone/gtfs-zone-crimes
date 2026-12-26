@@ -12,7 +12,12 @@ import {
   renderNavbarActions,
 } from 'gtfs-zone-web-common/ui/navbar-actions';
 import { ThemeController } from 'gtfs-zone-web-common/ui/theme-controller';
+import {
+  DATA_INDEX_URL,
+  datasetUrl,
+} from 'gtfs-zone-web-common/util/data-links';
 import { escapeHtml } from 'gtfs-zone-web-common/util/escape-html';
+import { initFieldTooltipPortal } from 'gtfs-zone-web-common/util/tooltip-position';
 import { CONFIG } from './config';
 import type { CrimesDoc } from './data/crimes';
 import { loadCrimes } from './data/crimes';
@@ -125,8 +130,11 @@ function renderFooter(doc: CrimesDoc): void {
         `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="link">${escapeHtml(c.name)}</a> (<a href="${escapeHtml(c.licenseUrl)}" target="_blank" rel="noopener noreferrer" class="link">${escapeHtml(c.license)}</a>)`
     )
     .join(', ');
-  footer.innerHTML = `<p>${t('footer.data', { catalogs })}</p>
-    <p class="mt-1"><a href="${CONFIG.SOURCE_URL}" target="_blank" rel="noopener noreferrer" class="link">${t('footer.source')}</a></p>`;
+  const link = (href: string, label: string) =>
+    `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="link">${escapeHtml(label)}</a>`;
+  const dataset = link(datasetUrl('feed-crimes'), t('footer.dataset'));
+  footer.innerHTML = `<p>${t('footer.data', { catalogs })} ${t('footer.published', { dataset })}</p>
+    <p class="mt-1 flex gap-3">${link(DATA_INDEX_URL, t('footer.dataIndex'))}${link(CONFIG.SOURCE_URL, t('footer.source'))}</p>`;
 }
 
 renderNavbarActions(document.getElementById('navbar-actions')!, [
@@ -141,10 +149,7 @@ renderNavbarActions(document.getElementById('navbar-actions')!, [
   },
   githubAction('gtfs-zone-crimes'),
 ]);
-// Open the rightmost tooltip leftward so it does not overhang the viewport.
-document
-  .querySelector('#navbar-actions > .tooltip:last-child')
-  ?.classList.replace('tooltip-bottom', 'tooltip-left');
+initFieldTooltipPortal();
 new ThemeController().initialize();
 document.getElementById('app-version')!.textContent = `v${__APP_VERSION__}`;
 if (window.location.hash.startsWith('#/')) {

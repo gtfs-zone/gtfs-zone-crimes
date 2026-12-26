@@ -1,5 +1,6 @@
 /** Markup shared by the pages. */
 import { formatDate, formatNumber } from 'gtfs-zone-web-common/i18n/fmt';
+import { feedDataUrl } from 'gtfs-zone-web-common/util/data-links';
 import { escapeHtml } from 'gtfs-zone-web-common/util/escape-html';
 import { CONFIG } from '../config';
 import type { Conviction, CrimesDoc, FeedSummary, Ref } from '../data/crimes';
@@ -127,12 +128,16 @@ export function viewerUrl(feed: FeedSummary): string | null {
   return `${CONFIG.VIEWER_BASE}/#${params.toString()}`;
 }
 
-/** Buttons to the feed's globe.gtfs.zone page, the editor and, with realtime, the visualizer. */
-export function feedLinks(feed: FeedSummary): string {
+/**
+ * Buttons to the feed's globe.gtfs.zone page, the editor, with realtime the
+ * visualizer, and its files in the data index. `feedId` is its catalog id.
+ */
+export function feedLinks(feedId: string, feed: FeedSummary): string {
   const links = [
     [feedUrl(feed), t('feed.site'), 'btn-primary'],
     [editorUrl(feed), t('feed.edit'), ''],
     [viewerUrl(feed), t('feed.viz'), ''],
+    [feedDataUrl(feedId), t('feed.data'), ''],
   ] as const;
   return `<div class="flex flex-wrap gap-2 mt-3">${links
     .filter(([href]) => href)
