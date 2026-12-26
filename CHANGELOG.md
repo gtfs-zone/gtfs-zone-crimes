@@ -1,3 +1,15 @@
+## v0.14.0 (2026-12-26)
+
+### Feat
+
+- name the schema in dataset.json
+- describe the published data in dataset.json
+
+### Fix
+
+- point feed links and slugs.json at globe.gtfs.zone
+- shouting skips names mostly in caseless scripts
+
 ## v0.13.1 (2026-12-01)
 
 ### Fix
