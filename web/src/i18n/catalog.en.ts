@@ -45,6 +45,7 @@ export const en = {
   'feed.site': 'View on globe.gtfs.zone',
   'feed.edit': 'Open in the editor',
   'feed.viz': 'Watch it live',
+  'feed.data': 'All data for this feed',
   'feed.siteShort': 'globe.gtfs.zone',
   'feed.clean': 'No active convictions.',
   'feed.pardons': 'Pardons',
@@ -52,6 +53,9 @@ export const en = {
 
   'footer.data':
     'Feeds from the {catalogs}. Each feed belongs to its publisher. Crimes are opinions.',
+  'footer.published': 'Convictions are published as the {dataset} dataset.',
+  'footer.dataset': 'feed crimes',
+  'footer.dataIndex': 'Data',
   'footer.source': 'Source',
   'error.load': 'Could not load the case files: {error}',
 } as const;
