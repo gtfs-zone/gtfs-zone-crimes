@@ -1,3 +1,9 @@
+## v0.16.0 (2026-12-27)
+
+### Feat
+
+- link the published data from the site
+
 ## v0.15.0 (2026-12-26)
 
 ### Feat
