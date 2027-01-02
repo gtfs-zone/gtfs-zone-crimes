@@ -4,7 +4,7 @@
   "description": "Crimes against the GTFS specification, and the feeds convicted of them",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@11.20.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
