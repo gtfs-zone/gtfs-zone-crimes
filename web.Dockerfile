@@ -4,7 +4,7 @@
 #
 # nginx-unprivileged listens on :8080 as uid 101 and never needs root, so the
 # pod can run with runAsNonRoot + readOnlyRootFilesystem.
-FROM nginxinc/nginx-unprivileged:1.29-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 
 # The image's entrypoint renders nginx.conf as an envsubst template at start,
 # into /tmp, which the pod mounts writable under readOnlyRootFilesystem.
